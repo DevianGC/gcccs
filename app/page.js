@@ -1,95 +1,96 @@
 import Image from "next/image";
 import styles from "./page.module.css";
+import Button from "./components/Button/Button";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>app/page.js</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+    <div className={styles.homePage}>
+      {/* Hero Section */}
+      <section className={styles.hero}>
+        <div className={styles.container}>
+          <div className={styles.heroContent}>
+            <h1 className={styles.heroTitle}>Welcome to GCCCS CareerLink</h1>
+            <p className={styles.heroSubtitle}>
+              Connecting Gordon College Computer Studies graduates with career opportunities
+            </p>
+            <div className={styles.heroCtas}>
+              <Button href="/login" size="large">Login</Button>
+              <Button href="/register" variant="secondary" size="large">Register</Button>
+            </div>
+          </div>
+          <div className={styles.heroImage}>
+            <Image 
+              src="/favicon.png" 
+              alt="Career connections" 
+              width={400} 
+              height={400}
+              priority
             />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+          </div>
         </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      {/* Mission Section */}
+      <section className={styles.mission}>
+        <div className={styles.container}>
+          <h2 className={styles.sectionTitle}>Our Mission</h2>
+          <p className={styles.missionText}>
+            GCCCS CareerLink is dedicated to supporting the career development and placement of Gordon College College of Computer Studies graduates. We connect talented alumni with industry opportunities, provide career guidance, and facilitate professional growth through training and networking events.
+          </p>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className={styles.features}>
+        <div className={styles.container}>
+          <h2 className={styles.sectionTitle}>How We Help</h2>
+          <div className={styles.featureGrid}>
+            <div className={styles.featureCard}>
+              <div className={styles.featureIcon}>
+                <Image src="/file.svg" alt="Resume icon" width={40} height={40} />
+              </div>
+              <h3 className={styles.featureTitle}>Resume Building</h3>
+              <p className={styles.featureText}>
+                Create and refine your professional resume with our expert guidance and templates.
+              </p>
+            </div>
+
+            <div className={styles.featureCard}>
+              <div className={styles.featureIcon}>
+                <Image src="/window.svg" alt="Job icon" width={40} height={40} />
+              </div>
+              <h3 className={styles.featureTitle}>Job Matching</h3>
+              <p className={styles.featureText}>
+                Get matched with job opportunities that align with your skills and career goals.
+              </p>
+            </div>
+
+            <div className={styles.featureCard}>
+              <div className={styles.featureIcon}>
+                <Image src="/globe.svg" alt="Training icon" width={40} height={40} />
+              </div>
+              <h3 className={styles.featureTitle}>Training & Events</h3>
+              <p className={styles.featureText}>
+                Participate in workshops, seminars, and networking events to enhance your skills.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className={styles.cta}>
+        <div className={styles.container}>
+          <h2 className={styles.ctaTitle}>Ready to Advance Your Career?</h2>
+          <p className={styles.ctaText}>
+            Join GCCCS CareerLink today and take the next step in your professional journey.
+          </p>
+          <div className={styles.ctaButtons}>
+            <Button href="/register" size="large">Get Started</Button>
+            <Button href="/training-events" variant="secondary" size="large">View Upcoming Events</Button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

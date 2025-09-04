@@ -1,0 +1,151 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--primary);
+  color: white;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.menuItem {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.menuItem:hover {
+  opacity: 0.8;
+}
+
+.authButtons {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-left: var(--spacing-lg);
+  align-items: center;
+}
+
+.loginButton,
+.registerButton {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.loginButton {
+  color: var(--primary);
+  background-color: white;
+}
+
+.loginButton:hover {
+  background-color: var(--gray-100);
+  color: var(--primary);
+}
+
+.registerButton {
+  color: white;
+  background-color: transparent;
+  border: 1px solid white;
+}
+
+.registerButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.welcomeText {
+  color: white;
+  font-weight: 500;
+  margin-right: var(--spacing-sm);
+}
+
+.menuButton {
+  display: none;
+  background: transparent;
+  border: none;
+  width: 30px;
+  height: 30px;
+  position: relative;
+  cursor: pointer;
+}
+
+.menuIcon,
+.menuIcon::before,
+.menuIcon::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: white;
+  position: absolute;
+  transition: all 0.3s ease;
+}
+
+.menuIcon::before {
+  top: -8px;
+}
+
+.menuIcon::after {
+  bottom: -8px;
+}
+
+@media (max-width: 768px) {
+  .menuButton {
+    display: block;
+    z-index: 110;
+  }
+
+  .menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background-color: var(--primary);
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    transition: right 0.3s ease;
+    z-index: 100;
+  }
+
+  .menuOpen {
+    right: 0;
+  }
+
+  .authButtons {
+    flex-direction: column;
+    margin-left: 0;
+    margin-top: var(--spacing-lg);
+  }
+
+  .loginButton,
+  .registerButton {
+    text-align: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+}

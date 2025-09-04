@@ -1,0 +1,74 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+/* Variants */
+.primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+.primary:hover {
+  background-color: var(--primary-light);
+}
+
+.secondary {
+  background-color: white;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.secondary:hover {
+  background-color: var(--gray-100);
+}
+
+.tertiary {
+  background-color: transparent;
+  color: var(--primary);
+}
+
+.tertiary:hover {
+  background-color: var(--gray-100);
+}
+
+/* Sizes */
+.small {
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: 0.875rem;
+}
+
+.medium {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 1rem;
+}
+
+.large {
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-size: 1.125rem;
+}
+
+/* Disabled state */
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button:disabled:hover {
+  background-color: var(--primary); /* Prevent hover effect when disabled */
+}
+
+.secondary:disabled:hover {
+  background-color: white; /* Prevent hover effect when disabled */
+}
+
+.tertiary:disabled:hover {
+  background-color: transparent; /* Prevent hover effect when disabled */
+}

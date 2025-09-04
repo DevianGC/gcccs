@@ -1,0 +1,126 @@
+.authContainer {
+  background-color: white;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.authHeader {
+  background-color: var(--primary);
+  color: white;
+  padding: var(--spacing-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.authHeader h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.authForm {
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.formActions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.errorMessage {
+  background-color: #feeaea;
+  color: #d32f2f;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-sm);
+  margin: var(--spacing-md) var(--spacing-lg) 0;
+  font-size: 0.9rem;
+}
+
+.forgotPassword {
+  text-align: right;
+  font-size: 0.9rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.forgotPassword a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.forgotPassword a:hover {
+  text-decoration: underline;
+}
+
+.authSwitch {
+  text-align: center;
+  margin-top: var(--spacing-lg);
+  font-size: 0.9rem;
+  color: var(--gray-700);
+}
+
+.authSwitch a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.authSwitch a:hover {
+  text-decoration: underline;
+}
+
+/* Modal styles for when auth components are used in modals */
+.authModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-lg);
+  z-index: 1000;
+}
+
+/* Responsive styles */
+@media (max-width: 576px) {
+  .authContainer {
+    max-width: 100%;
+    border-radius: 0;
+  }
+  
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+  
+  .formActions {
+    flex-direction: column-reverse;
+  }
+}

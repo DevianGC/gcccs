@@ -1,0 +1,239 @@
+.eventsPage {
+  padding: var(--spacing-xl) 0;
+  background-color: var(--gray-100);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+/* Hero Section */
+.heroSection {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.pageTitle {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.pageDescription {
+  font-size: 1.2rem;
+  color: var(--gray-700);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Category Filter */
+.categoryFilter {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+  flex-wrap: wrap;
+}
+
+.categoryButton {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background-color: white;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--gray-700);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.categoryButton:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.activeCategory {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.activeCategory:hover {
+  background-color: var(--primary-dark);
+  color: white;
+}
+
+/* Events Grid */
+.eventsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.eventCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.eventImageContainer {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-md) 0;
+  margin-bottom: var(--spacing-md);
+}
+
+.eventImage {
+  background-color: var(--primary-light);
+  border-radius: 50%;
+  padding: var(--spacing-sm);
+}
+
+.eventCategory {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.training {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.career {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.ojt {
+  background-color: #fff3e0;
+  color: #e65100;
+}
+
+.eventDetails {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.eventMeta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.eventLocation {
+  grid-column: span 2;
+}
+
+.metaLabel {
+  font-weight: 600;
+  color: var(--gray-900);
+  margin-right: var(--spacing-xs);
+}
+
+.eventDescription {
+  margin-bottom: var(--spacing-md);
+  color: var(--gray-700);
+  line-height: 1.6;
+}
+
+.eventSpeaker,
+.eventCompanies,
+.eventCoordinator {
+  margin-bottom: var(--spacing-md);
+  color: var(--gray-800);
+}
+
+.eventActions {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: auto;
+}
+
+/* CTA Section */
+.ctaSection {
+  background-color: white;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xl);
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-top: var(--spacing-xl);
+}
+
+.ctaTitle {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.ctaDescription {
+  font-size: 1.1rem;
+  color: var(--gray-700);
+  max-width: 800px;
+  margin: 0 auto var(--spacing-lg);
+}
+
+.ctaForm {
+  display: flex;
+  max-width: 500px;
+  margin: 0 auto;
+  gap: var(--spacing-md);
+}
+
+.ctaInput {
+  flex: 1;
+  padding: var(--spacing-md);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+}
+
+.ctaInput:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .pageTitle {
+    font-size: 2rem;
+  }
+  
+  .pageDescription {
+    font-size: 1rem;
+  }
+  
+  .eventsGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .eventMeta {
+    grid-template-columns: 1fr;
+  }
+  
+  .eventLocation {
+    grid-column: span 1;
+  }
+  
+  .ctaForm {
+    flex-direction: column;
+  }
+  
+  .eventActions {
+    flex-direction: column;
+  }
+}
