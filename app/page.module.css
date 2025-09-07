@@ -3,15 +3,16 @@
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 var(--spacing-lg);
+  padding: 0 var(--spacing-xl);
 }
 
 /* Hero Section */
 .hero {
   padding: var(--spacing-2xl) 0;
-  background-color: var(--gray-100);
+  background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-100) 100%);
+  border-bottom: 1px solid var(--gray-200);
 }
 
 .hero .container {
@@ -23,21 +24,27 @@
 
 .heroContent {
   flex: 1;
+  max-width: 600px;
 }
 
 .heroTitle {
-  font-size: 3rem;
-  font-weight: 700;
+  font-size: 3.5rem;
+  font-weight: 800;
   color: var(--gray-900);
   margin-bottom: var(--spacing-md);
-  line-height: 1.2;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .heroSubtitle {
   font-size: 1.25rem;
   color: var(--gray-700);
   margin-bottom: var(--spacing-lg);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .heroCtas {
@@ -50,11 +57,19 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
 }
 
 .heroImage img {
   max-width: 100%;
   height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  transition: transform 0.3s ease;
+}
+
+.heroImage:hover img {
+  transform: translateY(-5px);
 }
 
 /* Mission Section */
@@ -83,28 +98,30 @@
 /* Features Section */
 .features {
   padding: var(--spacing-2xl) 0;
-  background-color: var(--gray-100);
+  background: linear-gradient(135deg, white 0%, var(--gray-50) 100%);
 }
 
 .featureGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-lg);
+  gap: var(--spacing-xl);
   margin-top: var(--spacing-xl);
 }
 
 .featureCard {
   background-color: white;
-  border-radius: var(--radius-md);
-  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
   text-align: center;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--gray-200);
+  transition: all 0.3s ease;
 }
 
 .featureCard:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--gray-300);
 }
 
 .featureIcon {
@@ -176,24 +193,52 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .featureGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 768px) {
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+  
+  .hero {
+    padding: var(--spacing-xl) 0;
+  }
+  
   .hero .container {
     flex-direction: column;
     text-align: center;
+    gap: var(--spacing-xl);
+  }
+
+  .heroTitle {
+    font-size: 2.5rem;
+  }
+
+  .heroSubtitle {
+    font-size: 1.125rem;
+  }
+
+  .heroCtas {
+    justify-content: center;
+    flex-wrap: wrap;
   }
   
   .heroImage {
     order: -1;
     margin-bottom: var(--spacing-lg);
   }
-  
-  .heroCtas {
-    justify-content: center;
-  }
-  
+
   .featureGrid {
     grid-template-columns: 1fr;
-    gap: var(--spacing-md);
+    gap: var(--spacing-lg);
+  }
+  
+  .featureCard {
+    padding: var(--spacing-lg);
   }
   
   .ctaButtons {

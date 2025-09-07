@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import styles from './Auth.module.css';
 import Button from '../Button/Button';
 import Input from '../Form/Input';
@@ -13,6 +13,9 @@ export default function Login({ onClose }) {
   
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -20,12 +23,52 @@ export default function Login({ onClose }) {
       ...formData,
       [name]: value,
     });
+    
+    // Clear field-specific error when user types
+    if (fieldErrors[name]) {
+      setFieldErrors(prev => ({
+        ...prev,
+        [name]: ''
+      }));
+    }
+  };
+  
+  // Clear general error when form data changes
+  useEffect(() => {
+    if (error) setError('');
+  }, [formData]);
+
+  const validateForm = () => {
+    const errors = {};
+    
+    if (!formData.email) {
+      errors.email = 'Email is required';
+    } else if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
+      errors.email = 'Please enter a valid email address';
+    }
+    
+    if (!formData.password) {
+      errors.password = 'Password is required';
+    } else if (formData.password.length < 6) {
+      errors.password = 'Password must be at least 6 characters';
+    }
+    
+    return errors;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    // Validate form
+    const validationErrors = validateForm();
+    if (Object.keys(validationErrors).length > 0) {
+      setFieldErrors(validationErrors);
+      return;
+    }
+    
     setLoading(true);
     setError('');
+    setFieldErrors({});
     
     try {
       // This would connect to Firebase Auth in a real implementation
@@ -71,24 +114,55 @@ export default function Login({ onClose }) {
           name="email"
           value={formData.email}
           onChange={handleChange}
+          error={fieldErrors.email}
+          placeholder="your.email@example.com"
           required
         />
         
-        <Input
-          label="Password"
-          type="password"
-          name="password"
-          value={formData.password}
-          onChange={handleChange}
-          required
-        />
-        
-        <div className={styles.forgotPassword}>
-          <a href="#">Forgot password?</a>
+        <div className={styles.passwordField}>
+          <Input
+            label="Password"
+            type={showPassword ? 'text' : 'password'}
+            name="password"
+            value={formData.password}
+            onChange={handleChange}
+            error={fieldErrors.password}
+            placeholder="Your password"
+            required
+          />
+          <button 
+            type="button" 
+            className={styles.passwordToggle}
+            onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+          >
+            {showPassword ? '👁️' : '👁️‍🗨️'}
+          </button>
         </div>
         
-        <Button type="submit" disabled={loading}>
-          {loading ? 'Logging in...' : 'Login'}
+        <div className={styles.formOptions}>
+          <label className={styles.checkbox}>
+            <input 
+              type="checkbox" 
+              className={styles.checkboxInput} 
+              checked={rememberMe}
+              onChange={() => setRememberMe(!rememberMe)}
+            />
+            Remember me
+          </label>
+          
+          <div className={styles.forgotPassword}>
+            <a href="#">Forgot password?</a>
+          </div>
+        </div>
+        
+        <Button type="submit" disabled={loading} size="large">
+          {loading ? (
+            <>
+              <span className={styles.loadingSpinner}></span>
+              Logging in...
+            </>
+          ) : 'Login'}
         </Button>
         
         <div className={styles.authSwitch}>

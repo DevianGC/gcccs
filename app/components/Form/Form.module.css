@@ -1,13 +1,17 @@
 .formGroup {
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
+  position: relative;
+  transition: transform 0.2s ease;
 }
 
 .label {
   display: block;
   margin-bottom: var(--spacing-xs);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--gray-800);
-  font-size: 0.875rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
 }
 
 .required {
@@ -19,19 +23,25 @@
 .textarea,
 .select {
   width: 100%;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border: 1px solid var(--gray-300);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid var(--gray-200);
   border-radius: var(--radius-md);
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--gray-900);
   background-color: white;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-sm);
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .input:hover,
 .textarea:hover,
 .select:hover {
   border-color: var(--gray-400);
+  box-shadow: var(--shadow-md);
+  background-color: var(--gray-50);
 }
 
 .input:focus,
@@ -40,7 +50,45 @@
 .focused {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
+  box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.15);
+  background-color: var(--gray-50);
+}
+
+.formGroupFocused {
+  transform: translateY(-2px);
+}
+
+.hasIcon {
+  padding-left: 2.5rem;
+}
+
+.hasRightElement {
+  padding-right: 2.5rem;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-500);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rightElement {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.formGroup:has(.input:focus) .label,
+.formGroup:has(.textarea:focus) .label,
+.formGroup:has(.select:focus) .label,
+.formGroup:has(.focused) .label {
+  color: var(--primary);
 }
 
 .textarea {
@@ -54,49 +102,128 @@
   background-repeat: no-repeat;
   background-position: right var(--spacing-md) center;
   padding-right: var(--spacing-xl);
+  cursor: pointer;
+}
+
+.select:hover {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ff6600' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
 }
 
 .error {
-  border-color: #e53e3e;
+  border-color: var(--error);
+  background-color: rgba(239, 68, 68, 0.02);
 }
 
 .error:focus {
-  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15);
+}
+
+.formGroup:has(.error) .label {
+  color: var(--error);
 }
 
 .errorMessage {
-  color: #e53e3e;
+  color: var(--error);
   font-size: 0.75rem;
   margin-top: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-weight: 500;
+  animation: errorShake 0.4s ease-in-out;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.errorMessage::before {
+  content: '⚠️';
+  font-size: 0.75rem;
+}
+
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.fadeIn {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.shake {
+  animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
 }
 
 .checkbox,
 .radio {
   display: flex;
   align-items: center;
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: 0;
+  padding: var(--spacing-xs) 0;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.checkbox:hover,
+.radio:hover {
+  transform: translateX(2px);
 }
 
 .checkboxInput,
 .radioInput {
   margin-right: var(--spacing-sm);
   accent-color: var(--primary);
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.checkboxInput:hover,
+.radioInput:hover {
+  transform: scale(1.1);
 }
 
 .checkboxLabel,
 .radioLabel {
   font-size: 0.875rem;
   color: var(--gray-800);
+  cursor: pointer;
+  user-select: none;
 }
 
 .formActions {
   display: flex;
   gap: var(--spacing-md);
   margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--gray-200);
 }
 
 @media (max-width: 768px) {
   .formActions {
     flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  
+  .input,
+  .textarea,
+  .select {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 1rem;
   }
 }

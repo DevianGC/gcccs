@@ -1,97 +1,173 @@
 .authContainer {
   background-color: white;
-  border-radius: var(--radius-md);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1), 0 5px 10px rgba(0, 0, 0, 0.05);
   width: 100%;
-  max-width: 500px;
+  max-width: 420px;
   margin: 0 auto;
   overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--gray-100);
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .authHeader {
-  background-color: var(--primary);
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   color: white;
-  padding: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .authHeader h2 {
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .closeButton {
-  background: none;
+  background: rgba(255, 255, 255, 0.2);
   border: none;
   color: white;
   font-size: 1.5rem;
   cursor: pointer;
-  padding: 0;
+  padding: 0.25rem 0.5rem;
   line-height: 1;
+  border-radius: var(--radius-full);
+  transition: background 0.2s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+}
+
+.closeButton:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
 }
 
 .authForm {
-  padding: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-md);
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: var(--spacing-xs);
+  background-color: white;
 }
 
 .formRow {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-md);
+  gap: var(--spacing-xs);
 }
 
 .formActions {
   display: flex;
   justify-content: space-between;
-  gap: var(--spacing-md);
-  margin-top: var(--spacing-md);
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-xs);
 }
 
 .errorMessage {
-  background-color: #feeaea;
+  background-color: rgba(211, 47, 47, 0.08);
   color: #d32f2f;
-  padding: var(--spacing-md);
-  border-radius: var(--radius-sm);
-  margin: var(--spacing-md) var(--spacing-lg) 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  margin: var(--spacing-sm) var(--spacing-md) 0;
   font-size: 0.9rem;
+  border-left: 4px solid #d32f2f;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.errorMessage::before {
+  content: '⚠️';
+  font-size: 1rem;
 }
 
 .forgotPassword {
   text-align: right;
   font-size: 0.9rem;
   margin-bottom: var(--spacing-sm);
+  transition: opacity 0.2s ease;
 }
 
 .forgotPassword a {
   color: var(--primary);
   text-decoration: none;
+  position: relative;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
 }
 
 .forgotPassword a:hover {
-  text-decoration: underline;
+  background-color: rgba(255, 102, 0, 0.08);
+  color: var(--primary-dark);
+}
+
+.forgotPassword a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: var(--spacing-sm);
+  right: var(--spacing-sm);
+  height: 1px;
+  background-color: var(--primary);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.forgotPassword a:hover::after {
+  transform: scaleX(1);
 }
 
 .authSwitch {
   text-align: center;
-  margin-top: var(--spacing-lg);
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
   font-size: 0.9rem;
   color: var(--gray-700);
+  border-top: 1px solid var(--gray-100);
 }
 
 .authSwitch a {
   color: var(--primary);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
+  margin-left: var(--spacing-xs);
+  position: relative;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
 }
 
 .authSwitch a:hover {
-  text-decoration: underline;
+  background-color: rgba(255, 102, 0, 0.08);
+  color: var(--primary-dark);
+}
+
+.authSwitch a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: var(--spacing-sm);
+  right: var(--spacing-sm);
+  height: 1px;
+  background-color: var(--primary);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.authSwitch a:hover::after {
+  transform: scaleX(1);
 }
 
 /* Modal styles for when auth components are used in modals */
@@ -109,11 +185,137 @@
   z-index: 1000;
 }
 
+.passwordField {
+  position: relative;
+}
+
+.passwordToggle {
+  position: absolute;
+  right: 8px;
+  top: 30px;
+  background: none;
+  border: none;
+  color: var(--gray-500);
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  transition: all 0.2s ease;
+}
+
+.passwordToggle:hover {
+  color: var(--primary);
+  background-color: var(--gray-100);
+}
+
+.formOptions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+  font-size: 0.9rem;
+}
+
+.loadingSpinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.8s linear infinite;
+  margin-right: var(--spacing-sm);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.formProgress {
+  width: 100%;
+  height: 3px;
+  background-color: var(--gray-100);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--spacing-sm);
+  overflow: hidden;
+}
+
+.formProgressBar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+.formSteps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-xs);
+  margin-top: -5px;
+}
+
+.formStep {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  background-color: var(--gray-100);
+  color: var(--gray-700);
+  border: 1px solid var(--gray-200);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.formStep.active {
+  background-color: white;
+  color: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.15);
+  transform: scale(1.1);
+}
+
+.formStep.completed {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary-dark);
+}
+
+.formStepConnector {
+  flex: 1;
+  height: 1px;
+  background-color: var(--gray-200);
+  margin: 0 var(--spacing-xs);
+  max-width: 60px;
+}
+
 /* Responsive styles */
 @media (max-width: 576px) {
   .authContainer {
     max-width: 100%;
     border-radius: 0;
+    box-shadow: none;
+    border: none;
+    border-top: 1px solid var(--gray-100);
+  }
+  
+  .authHeader {
+    padding: var(--spacing-md);
+  }
+  
+  .authHeader h2 {
+    font-size: 1.5rem;
+  }
+  
+  .authForm {
+    padding: var(--spacing-md);
   }
   
   .formRow {
@@ -122,5 +324,34 @@
   
   .formActions {
     flex-direction: column-reverse;
+    gap: var(--spacing-sm);
+  }
+  
+  .authSwitch {
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-md);
+  }
+  
+  .formOptions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+  
+  .forgotPassword {
+    align-self: flex-end;
+  }
+  
+  .formSteps {
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .formStep {
+    width: 2rem;
+    height: 2rem;
+  }
+  
+  .formStepConnector {
+    max-width: 60px;
   }
 }
