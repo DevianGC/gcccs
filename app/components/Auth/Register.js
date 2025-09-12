@@ -13,7 +13,7 @@ export default function Register({ onClose }) {
     email: '',
     password: '',
     confirmPassword: '',
-    role: 'graduate',
+    role: 'student',
     course: '',
     graduationYear: '',
   });
@@ -49,7 +49,7 @@ export default function Register({ onClose }) {
     // Calculate form progress
     const requiredFields = step === 1 
       ? ['firstName', 'lastName', 'email', 'password', 'confirmPassword']
-      : formData.role === 'graduate' ? ['course', 'graduationYear'] : [];
+      : (formData.role === 'student' || formData.role === 'alumni') ? ['course', 'graduationYear'] : [];
       
     const filledFields = requiredFields.filter(field => formData[field].trim() !== '').length;
     const progress = requiredFields.length > 0 ? (filledFields / requiredFields.length) * 100 : 100;
@@ -87,7 +87,7 @@ export default function Register({ onClose }) {
   const validateStep2 = () => {
     const errors = {};
     
-    if (formData.role === 'graduate') {
+    if (formData.role === 'student' || formData.role === 'alumni') {
       if (!formData.course.trim()) errors.course = 'Course is required';
       if (!formData.graduationYear.trim()) errors.graduationYear = 'Graduation year is required';
     }
@@ -136,7 +136,7 @@ export default function Register({ onClose }) {
       
       // Redirect or close modal
       if (onClose) onClose();
-      window.location.href = formData.role === 'graduate' ? '/graduate-dashboard' : '/career-office';
+      window.location.href = '/graduate-dashboard';
     } catch (err) {
       setError('Registration failed. Please try again.');
       console.error('Registration error:', err);
@@ -258,8 +258,8 @@ export default function Register({ onClose }) {
               value={formData.role}
               onChange={handleChange}
               options={[
-                { value: 'graduate', label: 'Graduate / Student' },
-                { value: 'employer', label: 'Employer / Career Office' },
+                { value: 'student', label: 'Student' },
+                { value: 'alumni', label: 'Alumni' },
               ]}
               required
             />
@@ -270,7 +270,7 @@ export default function Register({ onClose }) {
           </>
         ) : (
           <>
-            {formData.role === 'graduate' && (
+            {(formData.role === 'student' || formData.role === 'alumni') && (
               <>
                 <Input
                   label="Course / Program"
