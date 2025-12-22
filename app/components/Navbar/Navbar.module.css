@@ -6,40 +6,95 @@
   background-color: var(--primary);
   color: white;
   z-index: 100;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
 }
 
 .container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--spacing-md) var(--spacing-lg);
-  max-width: 1200px;
+  padding: var(--spacing-md) var(--spacing-xl);
+  max-width: 1400px;
   margin: 0 auto;
+  height: 4.5rem;
 }
 
 .logo {
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: 1.75rem;
+  font-weight: 800;
   color: white;
   text-decoration: none;
+  letter-spacing: -0.02em;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
 }
 
 .menu {
   display: flex;
   align-items: center;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-xl);
 }
 
 .menuItem {
   color: white;
   text-decoration: none;
-  font-weight: 500;
-  transition: opacity 0.2s ease;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
 }
 
 .menuItem:hover {
-  opacity: 0.8;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.menuItem::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: white;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.menuItem:hover::after {
+  width: 80%;
+}
+
+.returnHome {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.returnHome:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateX(-3px);
+}
+
+.returnIcon {
+  font-size: 1.2rem;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.returnHome:hover .returnIcon {
+  transform: translateX(-3px);
 }
 
 .authButtons {
@@ -51,10 +106,11 @@
 
 .loginButton,
 .registerButton {
-  padding: var(--spacing-xs) var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-lg);
   border-radius: var(--radius-full);
-  font-weight: 500;
-  transition: all 0.2s ease;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
 }
 
 .loginButton {
@@ -64,17 +120,21 @@
 
 .loginButton:hover {
   background-color: var(--gray-100);
-  color: var(--primary);
+  color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .registerButton {
   color: white;
-  background-color: transparent;
-  border: 1px solid white;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 2px solid white;
 }
 
 .registerButton:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .welcomeText {
@@ -114,6 +174,11 @@
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding: var(--spacing-sm) var(--spacing-md);
+    height: 4rem;
+  }
+  
   .menuButton {
     display: block;
     z-index: 110;
@@ -123,29 +188,45 @@
     position: fixed;
     top: 0;
     right: -100%;
-    width: 70%;
+    width: 80%;
     height: 100vh;
     background-color: var(--primary);
     flex-direction: column;
-    justify-content: center;
-    padding: var(--spacing-xl);
-    transition: right 0.3s ease;
+    justify-content: flex-start;
+    padding: 6rem var(--spacing-xl) var(--spacing-xl);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 100;
+    gap: var(--spacing-xl);
+    box-shadow: var(--shadow-xl);
   }
 
   .menuOpen {
     right: 0;
   }
+  
+  .menuItem {
+    font-size: 1.25rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+    width: 100%;
+    text-align: center;
+  }
+  
+  .menuItem::after {
+    display: none;
+  }
 
   .authButtons {
     flex-direction: column;
     margin-left: 0;
-    margin-top: var(--spacing-lg);
+    margin-top: var(--spacing-xl);
+    width: 100%;
+    gap: var(--spacing-md);
   }
 
   .loginButton,
   .registerButton {
     text-align: center;
-    padding: var(--spacing-sm) var(--spacing-md);
+    padding: var(--spacing-md);
+    width: 100%;
   }
 }

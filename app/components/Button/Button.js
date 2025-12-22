@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import styles from './Button.module.css';
 
@@ -9,6 +11,7 @@ export default function Button({
   onClick,
   type = 'button',
   disabled = false,
+  loading = false,
   className = '',
   ...props
 }) {
@@ -16,14 +19,27 @@ export default function Button({
     styles.button,
     styles[variant],
     styles[size],
+    disabled || loading ? styles.disabled : '',
+    loading ? styles.loading : '',
     className
-  ].join(' ');
+  ].join(' ').trim();
 
-  // If href is provided, render as a Link
-  if (href) {
+  const content = (
+    <>
+      {loading && (
+        <span className={styles.spinner}></span>
+      )}
+      <span className={loading ? styles.hiddenText : ''}>
+        {children}
+      </span>
+    </>
+  );
+
+  // If href is provided and not loading/disabled, render as a Link
+  if (href && !loading && !disabled) {
     return (
       <Link href={href} className={buttonClasses} {...props}>
-        {children}
+        {content}
       </Link>
     );
   }
@@ -34,10 +50,10 @@ export default function Button({
       type={type}
       className={buttonClasses}
       onClick={onClick}
-      disabled={disabled}
+      disabled={disabled || loading}
       {...props}
     >
-      {children}
+      {content}
     </button>
   );
 }

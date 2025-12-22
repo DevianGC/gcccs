@@ -1,55 +1,77 @@
 .card {
   background-color: white;
-  border-radius: var(--radius-md);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--gray-200);
 }
 
 .card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--gray-300);
 }
 
 .header {
   padding: var(--spacing-md) var(--spacing-lg);
   border-bottom: 1px solid var(--gray-200);
+  background-color: var(--gray-50);
 }
 
 .title {
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--gray-900);
   margin: 0;
+  line-height: 1.4;
 }
 
 .subtitle {
   font-size: 0.875rem;
   color: var(--gray-600);
   margin-top: var(--spacing-xs);
+  line-height: 1.5;
 }
 
 .content {
   padding: var(--spacing-lg);
+  line-height: 1.6;
 }
 
 .footer {
   padding: var(--spacing-md) var(--spacing-lg);
   border-top: 1px solid var(--gray-200);
-  background-color: var(--gray-100);
+  background-color: var(--gray-50);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 /* Card variants */
-.default {
-  /* Default styling already applied */
-}
 
 .job {
   border-left: 4px solid var(--primary);
 }
 
+.job:hover {
+  border-left: 4px solid var(--primary-dark);
+}
+
 .event {
-  border-top: 4px solid var(--primary);
+  border-top: 4px solid var(--accent);
+}
+
+.event:hover {
+  border-top: 4px solid var(--accent-dark);
+}
+
+.profile {
+  border-top: 4px solid var(--secondary);
+}
+
+.profile:hover {
+  border-top: 4px solid var(--secondary-dark);
 }
 
 .portfolio {
